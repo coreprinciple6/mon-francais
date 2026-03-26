@@ -26,27 +26,27 @@ export default function ChapterCard({
 
   const card = (
     <div
-      className={`rounded-2xl p-6 transition-all ${
+      className={`rounded-2xl p-4 sm:p-6 transition-all ${
         isLocked
           ? 'opacity-40 cursor-not-allowed bg-white border border-peach-100'
           : 'bg-white border border-peach-100 hover:border-iris-300 hover:shadow-lg hover:shadow-iris-100/50 cursor-pointer'
       }`}
     >
-      <div className="flex items-start justify-between mb-4">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-iris-500 to-peach-400 flex items-center justify-center">
-            <span className="text-lg font-bold text-white">{chapterNumber}</span>
+      <div className="flex items-start justify-between mb-3 sm:mb-4 gap-2">
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-iris-500 to-peach-400 flex items-center justify-center flex-shrink-0">
+            <span className="text-base sm:text-lg font-bold text-white">{chapterNumber}</span>
           </div>
-          <div>
-            <h3 className="text-base font-semibold text-ink">{title}</h3>
-            <p className="text-sm text-ink-light">
+          <div className="min-w-0">
+            <h3 className="text-sm sm:text-base font-semibold text-ink truncate">{title}</h3>
+            <p className="text-xs sm:text-sm text-ink-light">
               {classCount > 0 ? `${classCount} class${classCount > 1 ? 'es' : ''}` : 'Coming soon'}
             </p>
           </div>
         </div>
-        <div className="flex flex-col items-end gap-1.5">
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-iris-100 text-iris-600">{delfLevel}</span>
-          <span className="text-xs text-ink-light">{priority}</span>
+        <div className="flex flex-col items-end gap-1 sm:gap-1.5 flex-shrink-0">
+          <span className="text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-iris-100 text-iris-600">{delfLevel}</span>
+          <span className="text-xs text-ink-light hidden sm:block">{priority}</span>
         </div>
       </div>
       {!isLocked && (

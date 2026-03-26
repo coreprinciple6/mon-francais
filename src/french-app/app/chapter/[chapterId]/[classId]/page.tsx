@@ -55,7 +55,7 @@ export default function ClassPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-10">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
       {/* Back button */}
       <button
         onClick={() => router.back()}
@@ -68,21 +68,21 @@ export default function ClassPage() {
       </button>
 
       {/* Breadcrumb */}
-      <nav className="text-sm text-ink-light mb-8 flex items-center gap-2">
+      <nav className="text-sm text-ink-light mb-6 sm:mb-8 flex items-center gap-1.5 sm:gap-2 flex-wrap">
         <Link href="/" className="hover:text-iris-600">Dashboard</Link>
         <span className="text-peach-300">/</span>
-        <span>Ch. {chapter.chapterNumber}: {chapter.title}</span>
+        <span className="truncate max-w-[150px] sm:max-w-none">Ch. {chapter.chapterNumber}: {chapter.title}</span>
         <span className="text-peach-300">/</span>
         <span className="text-ink font-medium">Class {classData.classNumber}</span>
       </nav>
 
       {/* Header */}
-      <div className="mb-10">
-        <p className="text-sm text-iris-500 font-semibold mb-1 uppercase tracking-wider">
+      <div className="mb-8 sm:mb-10">
+        <p className="text-xs sm:text-sm text-iris-500 font-semibold mb-1 uppercase tracking-wider">
           Chapter {chapter.chapterNumber} / Class {classData.classNumber}
         </p>
-        <h1 className="text-3xl font-bold text-ink mb-2">{classData.title}</h1>
-        <p className="text-lg text-ink-light">{classData.subtitle}</p>
+        <h1 className="text-2xl sm:text-3xl font-bold text-ink mb-2">{classData.title}</h1>
+        <p className="text-base sm:text-lg text-ink-light">{classData.subtitle}</p>
       </div>
 
       {/* Lesson Content */}
@@ -185,7 +185,7 @@ export default function ClassPage() {
 
       {/* Generate More Practice */}
       <section className="mb-12">
-        <div className="rounded-2xl p-6 bg-gradient-to-br from-peach-50 to-iris-50 border border-peach-100 text-center">
+        <div className="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-peach-50 to-iris-50 border border-peach-100 text-center">
           <h3 className="text-lg font-bold text-ink mb-2">Want more practice?</h3>
           <p className="text-sm text-ink-light mb-4">Generate additional exercises on the topics covered in this class.</p>
           <Link
@@ -198,33 +198,33 @@ export default function ClassPage() {
       </section>
 
       {/* Navigation */}
-      <nav className="flex justify-between items-center pt-6 border-t border-peach-100">
+      <nav className="flex justify-between items-center pt-6 border-t border-peach-100 gap-4">
         {prevClass ? (
           <Link
             href={`/chapter/${chapterId}/${prevClass.id}`}
-            className="flex items-center gap-2 text-iris-600 hover:text-iris-700 font-medium"
+            className="flex items-center gap-1.5 sm:gap-2 text-iris-600 hover:text-iris-700 font-medium text-sm sm:text-base min-w-0"
           >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            Class {prevClass.classNumber}: {prevClass.title}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="flex-shrink-0"><path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <span className="truncate">Class {prevClass.classNumber}<span className="hidden sm:inline">: {prevClass.title}</span></span>
           </Link>
         ) : (
-          <Link href="/" className="flex items-center gap-2 text-iris-600 hover:text-iris-700 font-medium">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          <Link href="/" className="flex items-center gap-2 text-iris-600 hover:text-iris-700 font-medium text-sm sm:text-base">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="flex-shrink-0"><path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
             Dashboard
           </Link>
         )}
         {nextClass ? (
           <Link
             href={`/chapter/${chapterId}/${nextClass.id}`}
-            className="flex items-center gap-2 text-peach-500 hover:text-peach-400 font-medium"
+            className="flex items-center gap-1.5 sm:gap-2 text-peach-500 hover:text-peach-400 font-medium text-sm sm:text-base min-w-0 text-right"
           >
-            Class {nextClass.classNumber}: {nextClass.title}
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <span className="truncate">Class {nextClass.classNumber}<span className="hidden sm:inline">: {nextClass.title}</span></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="flex-shrink-0"><path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </Link>
         ) : (
-          <Link href="/" className="flex items-center gap-2 text-peach-500 hover:text-peach-400 font-medium">
+          <Link href="/" className="flex items-center gap-2 text-peach-500 hover:text-peach-400 font-medium text-sm sm:text-base">
             Dashboard
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="flex-shrink-0"><path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </Link>
         )}
       </nav>

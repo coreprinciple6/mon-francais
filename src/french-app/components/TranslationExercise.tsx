@@ -48,7 +48,7 @@ export default function TranslationExercise({ exerciseId, title, subtitle, quest
   const score = Object.values(selfGrade).filter(Boolean).length;
 
   return (
-    <div className="rounded-2xl p-6 bg-white border border-peach-100 shadow-sm">
+    <div className="rounded-2xl p-4 sm:p-6 bg-white border border-peach-100 shadow-sm">
       <h3 className="text-lg font-bold text-ink mb-1">{title}</h3>
       <p className="text-sm text-ink-light mb-5">{subtitle}</p>
 

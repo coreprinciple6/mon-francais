@@ -28,28 +28,28 @@ function WordCard({ word, learned, onToggle }: { word: VocabWord; learned: boole
 
   return (
     <div className={`rounded-xl border p-4 transition-colors ${learned ? 'bg-green-50 border-correct/20' : 'bg-white border-peach-100'}`}>
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3">
         <div className="flex items-start gap-2 min-w-0 flex-1">
           <AudioButton text={word.french} />
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-semibold text-ink text-lg">{word.french}</span>
+              <span className="font-semibold text-ink text-base sm:text-lg">{word.french}</span>
               <span className="text-ink-light">--</span>
-              <span className="text-ink-light">{word.english}</span>
+              <span className="text-ink-light text-sm sm:text-base">{word.english}</span>
             </div>
             <p className="text-xs text-iris-400 mt-0.5">{word.pronunciation}</p>
           </div>
         </div>
-        <div className="flex items-center gap-2 flex-shrink-0">
+        <div className="flex items-center gap-2 flex-shrink-0 ml-8 sm:ml-0">
           <button
             onClick={() => setExpanded(!expanded)}
-            className="text-xs px-2.5 py-1 rounded-lg border border-iris-100 text-iris-500 hover:bg-iris-50 transition-colors"
+            className="text-xs px-2.5 py-1.5 rounded-lg border border-iris-100 text-iris-500 hover:bg-iris-50 transition-colors"
           >
             {expanded ? 'Hide' : 'Examples'}
           </button>
           <button
             onClick={onToggle}
-            className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
+            className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
               learned
                 ? 'bg-correct text-white hover:bg-correct/80'
                 : 'border border-peach-200 text-ink-light hover:bg-peach-50'
@@ -88,17 +88,17 @@ function TopicSection({ topic, progress, onToggleWord }: { topic: VocabTopic; pr
     <div className="mb-8">
       <button
         onClick={() => setCollapsed(!collapsed)}
-        className="w-full flex items-center justify-between pb-3 border-b border-peach-100 mb-4"
+        className="w-full flex items-center justify-between pb-3 border-b border-peach-100 mb-4 gap-2"
       >
-        <div className="flex items-center gap-3">
-          <h3 className="text-lg font-semibold text-ink">{topic.name}</h3>
-          <span className="text-xs text-ink-light">{topic.description}</span>
+        <div className="min-w-0">
+          <h3 className="text-base sm:text-lg font-semibold text-ink text-left">{topic.name}</h3>
+          <span className="text-xs text-ink-light hidden sm:inline">{topic.description}</span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
           <span className={`text-sm font-medium ${percent === 100 ? 'text-correct' : 'text-ink-light'}`}>
             {learnedCount}/{topic.words.length}
           </span>
-          <div className="w-20 h-1.5 bg-iris-100 rounded-full overflow-hidden">
+          <div className="w-14 sm:w-20 h-1.5 bg-iris-100 rounded-full overflow-hidden">
             <div
               className="h-1.5 rounded-full transition-all duration-300"
               style={{ width: `${percent}%`, background: 'linear-gradient(90deg, #A78BFA, #F97316)' }}
@@ -169,7 +169,7 @@ export default function VocabularyPage() {
   const levelPercent = totalWords > 0 ? Math.round((learnedWords / totalWords) * 100) : 0;
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-10">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
       {/* Back */}
       <Link
         href="/"
@@ -188,31 +188,32 @@ export default function VocabularyPage() {
       </div>
 
       {/* Level Tabs */}
-      <div className="flex gap-2 mb-6">
+      <div className="flex gap-2 mb-6 overflow-x-auto pb-1">
         {vocabLevels.map((lvl, i) => (
           <button
             key={lvl.id}
             onClick={() => { setActiveLevel(i); setSearchQuery(''); }}
-            className={`px-5 py-2.5 rounded-xl font-medium text-sm transition-colors ${
+            className={`px-4 sm:px-5 py-2.5 rounded-xl font-medium text-sm transition-colors whitespace-nowrap ${
               activeLevel === i
                 ? 'bg-iris-600 text-white'
                 : 'bg-white border border-peach-100 text-ink-light hover:border-iris-200'
             }`}
           >
-            Level {lvl.level}: {lvl.title}
+            <span className="sm:hidden">L{lvl.level}: {lvl.title}</span>
+            <span className="hidden sm:inline">Level {lvl.level}: {lvl.title}</span>
           </button>
         ))}
       </div>
 
       {/* Stats Bar */}
-      <div className="mb-6 p-5 rounded-2xl bg-gradient-to-r from-iris-50 to-peach-50 border border-iris-100">
-        <div className="flex items-center justify-between mb-3">
-          <div>
-            <h2 className="text-lg font-bold text-ink">{currentLevel.title}</h2>
-            <p className="text-sm text-ink-light">{currentLevel.description}</p>
+      <div className="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-iris-50 to-peach-50 border border-iris-100">
+        <div className="flex items-start sm:items-center justify-between mb-3 gap-3">
+          <div className="min-w-0">
+            <h2 className="text-base sm:text-lg font-bold text-ink">{currentLevel.title}</h2>
+            <p className="text-xs sm:text-sm text-ink-light">{currentLevel.description}</p>
           </div>
-          <div className="text-right">
-            <p className="text-2xl font-bold text-iris-600">{learnedWords}<span className="text-ink-light text-base font-normal">/{totalWords}</span></p>
+          <div className="text-right flex-shrink-0">
+            <p className="text-xl sm:text-2xl font-bold text-iris-600">{learnedWords}<span className="text-ink-light text-sm sm:text-base font-normal">/{totalWords}</span></p>
             <p className="text-xs text-ink-light">words learned</p>
           </div>
         </div>

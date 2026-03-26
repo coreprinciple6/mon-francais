@@ -62,7 +62,7 @@ export default function MultipleChoice({ exerciseId, title, subtitle, questions,
   const score = questions.filter(q => checked[q.id] && answers[q.id] === q.correctAnswer).length;
 
   return (
-    <div className="rounded-2xl p-6 bg-white border border-peach-100 shadow-sm">
+    <div className="rounded-2xl p-4 sm:p-6 bg-white border border-peach-100 shadow-sm">
       <h3 className="text-lg font-bold text-ink mb-1">{title}</h3>
       <p className="text-sm text-ink-light mb-5">{subtitle}</p>
 

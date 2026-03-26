@@ -30,7 +30,7 @@ export default function SummarySection({ chapterId, classId, onSave }: Props) {
   };
 
   return (
-    <div className="rounded-2xl p-6 bg-white border border-peach-100 shadow-sm">
+    <div className="rounded-2xl p-4 sm:p-6 bg-white border border-peach-100 shadow-sm">
       <h3 className="text-lg font-bold text-ink mb-1">Your Summary</h3>
       <p className="text-sm text-ink-light mb-4">Write down what you learned in your own words. This helps reinforce your memory.</p>
       <textarea

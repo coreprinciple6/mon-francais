@@ -95,7 +95,7 @@ export default function PracticePage() {
   const correctCount = questions.filter(q => checked[q.id] && answers[q.id] === q.correctAnswer).length;
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-10">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
       {/* Back button */}
       <button
         onClick={() => router.back()}
@@ -109,7 +109,7 @@ export default function PracticePage() {
         <p className="text-sm text-iris-500 font-semibold mb-1 uppercase tracking-wider">
           Extra Practice
         </p>
-        <h1 className="text-3xl font-bold text-ink mb-2">
+        <h1 className="text-2xl sm:text-3xl font-bold text-ink mb-2">
           {classData.title} -- Practice
         </h1>
         <p className="text-ink-light">
@@ -225,17 +225,17 @@ export default function PracticePage() {
       </div>
 
       {/* Bottom nav */}
-      <div className="mt-10 pt-6 border-t border-peach-100 flex justify-between items-center">
+      <div className="mt-10 pt-6 border-t border-peach-100 flex justify-between items-center gap-4">
         <Link
           href={`/chapter/${chapterId}/${classId}`}
-          className="flex items-center gap-2 text-iris-600 hover:text-iris-700 font-medium"
+          className="flex items-center gap-2 text-iris-600 hover:text-iris-700 font-medium text-sm sm:text-base"
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="flex-shrink-0"><path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           Back to Lesson
         </Link>
-        <Link href="/" className="flex items-center gap-2 text-peach-500 hover:text-peach-400 font-medium">
+        <Link href="/" className="flex items-center gap-2 text-peach-500 hover:text-peach-400 font-medium text-sm sm:text-base">
           Dashboard
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="flex-shrink-0"><path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
         </Link>
       </div>
     </div>

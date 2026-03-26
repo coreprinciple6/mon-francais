@@ -26,4 +26,20 @@
 body {
   background: #FFFAF5;
   color: #1E1B2E;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Ensure tap targets are comfortable on touch devices */
+@media (pointer: coarse) {
+  select, button, a, label, input[type="radio"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  input[type="radio"] {
+    width: 20px;
+    height: 20px;
+  }
+  textarea {
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
 }

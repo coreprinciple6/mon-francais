@@ -9,7 +9,7 @@ export default function VocabularyTable({ items }: { items: VocabularyItem[] }) 
   const right = items.slice(mid);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 bg-peach-50 rounded-2xl p-5 border border-peach-100">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 bg-peach-50 rounded-2xl p-4 sm:p-5 border border-peach-100">
       {[left, right].map((col, ci) => (
         <div key={ci}>
           {col.map((item, i) => (

@@ -63,7 +63,7 @@ export default function FillInBlank({ exerciseId, title, subtitle, questions, on
   const score = questions.filter(q => checked[q.id] && answers[q.id] === q.correctAnswer).length;
 
   return (
-    <div className="rounded-2xl p-6 bg-white border border-peach-100 shadow-sm">
+    <div className="rounded-2xl p-4 sm:p-6 bg-white border border-peach-100 shadow-sm">
       <h3 className="text-lg font-bold text-ink mb-1">{title}</h3>
       <p className="text-sm text-ink-light mb-5">{subtitle}</p>
 
@@ -75,45 +75,47 @@ export default function FillInBlank({ exerciseId, title, subtitle, questions, on
           const isRevealed = revealed[q.id];
 
           return (
-            <div key={q.id} className={`flex items-start gap-2 flex-wrap p-3 rounded-xl transition-colors ${isCorrect ? 'bg-green-50' : isWrong ? 'bg-red-50' : ''}`}>
-              <span className="text-ink-light w-6 text-right text-sm pt-1.5">{i + 1}.</span>
-              <div className="flex items-center gap-2 flex-wrap flex-1">
-                <span className="text-ink">{q.before}</span>
-                <select
-                  value={answers[q.id] ?? ''}
-                  onChange={e => handleChange(q.id, e.target.value)}
-                  disabled={isChecked}
-                  className={`border rounded-lg px-3 py-1.5 text-ink bg-white focus:outline-none focus:ring-2 focus:ring-iris-200 focus:border-iris-400 ${
-                    isCorrect ? 'border-correct bg-green-50 font-semibold' : isWrong ? 'border-incorrect bg-red-50' : 'border-peach-200'
-                  }`}
-                >
-                  <option value="">---</option>
-                  {q.options.map(opt => (
-                    <option key={opt} value={opt}>{opt}</option>
-                  ))}
-                </select>
-                <span className="text-ink">{q.after}</span>
+            <div key={q.id} className={`p-3 rounded-xl transition-colors ${isCorrect ? 'bg-green-50' : isWrong ? 'bg-red-50' : ''}`}>
+              <div className="flex items-start gap-2">
+                <span className="text-ink-light w-6 text-right text-sm pt-1.5 flex-shrink-0">{i + 1}.</span>
+                <div className="flex items-center gap-2 flex-wrap flex-1 min-w-0">
+                  <span className="text-ink">{q.before}</span>
+                  <select
+                    value={answers[q.id] ?? ''}
+                    onChange={e => handleChange(q.id, e.target.value)}
+                    disabled={isChecked}
+                    className={`border rounded-lg px-3 py-1.5 text-ink bg-white focus:outline-none focus:ring-2 focus:ring-iris-200 focus:border-iris-400 max-w-full ${
+                      isCorrect ? 'border-correct bg-green-50 font-semibold' : isWrong ? 'border-incorrect bg-red-50' : 'border-peach-200'
+                    }`}
+                  >
+                    <option value="">---</option>
+                    {q.options.map(opt => (
+                      <option key={opt} value={opt}>{opt}</option>
+                    ))}
+                  </select>
+                  <span className="text-ink">{q.after}</span>
 
-                {isWrong && (
-                  <span className="text-sm text-correct font-semibold ml-1">{q.correctAnswer}</span>
-                )}
-                {isCorrect && (
-                  <span className="text-correct text-sm font-semibold">Correct</span>
-                )}
+                  {isWrong && (
+                    <span className="text-sm text-correct font-semibold">{q.correctAnswer}</span>
+                  )}
+                  {isCorrect && (
+                    <span className="text-correct text-sm font-semibold">Correct</span>
+                  )}
+                </div>
               </div>
 
               {!isChecked && (
-                <div className="flex gap-1.5 ml-auto">
+                <div className="flex gap-1.5 mt-2 ml-8">
                   <button
                     onClick={() => handleCheckOne(q.id)}
                     disabled={!answers[q.id]}
-                    className="text-xs px-3 py-1 rounded-lg bg-iris-500 text-white hover:bg-iris-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                    className="text-xs px-3 py-1.5 rounded-lg bg-iris-500 text-white hover:bg-iris-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                   >
                     Check
                   </button>
                   <button
                     onClick={() => handleRevealOne(q.id)}
-                    className="text-xs px-3 py-1 rounded-lg border border-peach-300 text-peach-500 hover:bg-peach-50 transition-colors"
+                    className="text-xs px-3 py-1.5 rounded-lg border border-peach-300 text-peach-500 hover:bg-peach-50 transition-colors"
                   >
                     Reveal
                   </button>
