@@ -1,0 +1,26 @@
+# Dependencies
+src/french-app/node_modules/
+src/french-app/.next/
+
+# Book (too large for git)
+src/Complete_french_book.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.production.local
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+src/french-app/next-env.d.ts
+
+# IDE
+.idea/
+.vscode/
