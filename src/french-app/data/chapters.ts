@@ -1,6 +1,10 @@
 import { ChapterData } from './types';
 import { class1 } from './chapter1/class1';
 import { class2 } from './chapter1/class2';
+import { ch2class1 } from './chapter2/class1';
+import { ch2class2 } from './chapter2/class2';
+import { ch2class3 } from './chapter2/class3';
+import { ch2class4 } from './chapter2/class4';
 
 export const chapters: ChapterData[] = [
   {
@@ -17,7 +21,7 @@ export const chapters: ChapterData[] = [
     title: 'Gender of Nouns',
     delfLevel: 'A1',
     priority: 'Essential',
-    classes: [],
+    classes: [ch2class1, ch2class2, ch2class3, ch2class4],
   },
   {
     id: 'chapter-3',

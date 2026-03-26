@@ -51,6 +51,70 @@ function generatePracticeQuestions(chapterId: string, classId: string): Practice
     ];
   }
 
+  // Chapter 2, Class 1: Masculine endings Part 1
+  if (classId === 'ch2-class1') {
+    return [
+      { id: 'p1', type: 'choose', prompt: 'What gender are nouns ending in -age typically?', options: ['Masculine', 'Feminine', 'Either'], correctAnswer: 'Masculine', explanation: 'Nouns ending in -age are typically masculine (le fromage, le mariage), with a few exceptions like la cage, la plage, l\'image.' },
+      { id: 'p2', type: 'fill-blank', prompt: '___ cheval est magnifique.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Cheval ends in -al, which is a masculine ending.' },
+      { id: 'p3', type: 'fill-blank', prompt: '___ travail est important.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Travail ends in -ail, which is masculine.' },
+      { id: 'p4', type: 'fill-blank', prompt: '___ bateau est sur le lac.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Bateau ends in -eau, which is masculine. Exceptions: la peau, l\'eau.' },
+      { id: 'p5', type: 'choose', prompt: 'Which of these -eur words is feminine?', options: ['le compositeur', 'la peur', 'le refrigerateur', 'le coeur'], correctAnswer: 'la peur', explanation: 'When -eur does NOT denote a profession or machine, the noun is feminine: la peur, la couleur, la fleur.' },
+      { id: 'p6', type: 'fill-blank', prompt: '___ medicament est efficace.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Medicament ends in -ement, which is masculine.' },
+      { id: 'p7', type: 'fill-blank', prompt: '___ main est une exception a la regle du -ain.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'La main (hand) is the only exception to the masculine -ain rule.' },
+      { id: 'p8', type: 'fill-blank', prompt: '___ foret est belle en automne.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'La foret is a feminine exception to the masculine -at/-et/-t rule.' },
+      { id: 'p9', type: 'choose', prompt: 'Which ending is NOT typically masculine?', options: ['-ail', '-eau', '-ade', '-ard'], correctAnswer: '-ade', explanation: '-ade is typically feminine (la salade, la promenade). The others are masculine.' },
+      { id: 'p10', type: 'fill-blank', prompt: '___ nuit, tous les chats sont gris.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'La nuit is a feminine exception to the -t ending rule.' },
+    ];
+  }
+
+  // Chapter 2, Class 2: Masculine endings Part 2
+  if (classId === 'ch2-class2') {
+    return [
+      { id: 'p1', type: 'fill-blank', prompt: '___ papillon est sur la fleur.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Papillon ends in -illon, which is masculine.' },
+      { id: 'p2', type: 'fill-blank', prompt: '___ jardin est magnifique.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Jardin ends in -in, which is masculine. Exception: la fin.' },
+      { id: 'p3', type: 'choose', prompt: 'Which -on word is feminine?', options: ['le salon', 'le violon', 'la chanson', 'le torchon'], correctAnswer: 'la chanson', explanation: 'Chanson comes from Latin cantio, which is feminine. Many -on words from Latin -tio are feminine.' },
+      { id: 'p4', type: 'fill-blank', prompt: '___ telephone sonne.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Telephone ends in -phone, which is masculine (machines/instruments of sound).' },
+      { id: 'p5', type: 'fill-blank', prompt: '___ microscope est au laboratoire.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Microscope ends in -scope, which is masculine (optical instruments).' },
+      { id: 'p6', type: 'choose', prompt: 'Nouns ending in -a are usually:', options: ['Masculine', 'Feminine', 'Either'], correctAnswer: 'Masculine', explanation: 'Unlike other Romance languages, French nouns ending in -a are usually masculine (le cinema, le visa). Exceptions: la villa, la saga.' },
+      { id: 'p7', type: 'fill-blank', prompt: '___ luxe ne fait pas le bonheur.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Luxe ends in -xe, which is typically masculine.' },
+      { id: 'p8', type: 'fill-blank', prompt: '___ souris a mange le fromage.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'La souris is a feminine exception to the masculine -is rule.' },
+      { id: 'p9', type: 'fill-blank', prompt: '___ probleme est resolu.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Probleme ends in -eme, which is masculine despite ending in -e.' },
+      { id: 'p10', type: 'fill-blank', prompt: '___ table est en bois.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'La table is a feminine exception to the masculine -ble rule, from Latin tabula.' },
+    ];
+  }
+
+  // Chapter 2, Class 3: Feminine endings
+  if (classId === 'ch2-class3') {
+    return [
+      { id: 'p1', type: 'fill-blank', prompt: '___ salade nicoise est delicieuse.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'Salade ends in -ade, which is feminine.' },
+      { id: 'p2', type: 'fill-blank', prompt: '___ semaine prochaine, je pars en France.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'Semaine ends in -aine, which is feminine.' },
+      { id: 'p3', type: 'fill-blank', prompt: '___ musee est ferme le lundi.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Le musee is a masculine exception to the feminine -ee rule.' },
+      { id: 'p4', type: 'fill-blank', prompt: '___ fourchette est sur la table.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'Fourchette ends in -ette, which is feminine.' },
+      { id: 'p5', type: 'choose', prompt: 'Which -eur word is masculine?', options: ['la chaleur', 'le bonheur', 'la couleur', 'la peur'], correctAnswer: 'le bonheur', explanation: 'Le bonheur (happiness) is a masculine exception to the feminine -eur rule for non-profession/machine words.' },
+      { id: 'p6', type: 'fill-blank', prompt: '___ famille est importante.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'Famille ends in -ille, which is feminine.' },
+      { id: 'p7', type: 'fill-blank', prompt: '___ revolution a change le monde.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'Revolution ends in -tion, which is always feminine.' },
+      { id: 'p8', type: 'fill-blank', prompt: '___ solitude peut etre difficile.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'Solitude ends in -tude, which is feminine (from Latin -tudo).' },
+      { id: 'p9', type: 'fill-blank', prompt: '___ lycee est pres de la gare.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Le lycee is a masculine exception to the feminine -ee rule.' },
+      { id: 'p10', type: 'choose', prompt: 'Which ending is always feminine?', options: ['-isme', '-tion', '-eur', '-ode'], correctAnswer: '-tion', explanation: '-tion is always feminine (la revolution, la tradition). The others have exceptions.' },
+    ];
+  }
+
+  // Chapter 2, Class 4: Other cases + exercises
+  if (classId === 'ch2-class4') {
+    return [
+      { id: 'p1', type: 'fill-blank', prompt: '___ service est compris.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Service ends in -ice. Non-profession -ice words are often masculine (from Latin -um nouns).' },
+      { id: 'p2', type: 'fill-blank', prompt: '___ victoire est complete.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'Victoire ends in -oire and is feminine.' },
+      { id: 'p3', type: 'fill-blank', prompt: '___ loi est la meme pour tous.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'Loi ends in -oi. The few feminine -oi/-ois/-oix words include la loi, la foi, la voix.' },
+      { id: 'p4', type: 'fill-blank', prompt: '___ ecole est fermee.', options: ['Le', 'La', "L'"], correctAnswer: "L'", explanation: 'Ecole ends in -ole and is feminine (from Latin schola).' },
+      { id: 'p5', type: 'choose', prompt: 'Which noun is masculine?', options: ['la cicatrice', 'le benefice', 'la malice', "l'avarice"], correctAnswer: 'le benefice', explanation: 'Le benefice is masculine, from Latin beneficium (neuter -um ending).' },
+      { id: 'p6', type: 'fill-blank', prompt: '___ mariee etait tres belle.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'La mariee is a feminine noun derived from a feminine past participle.' },
+      { id: 'p7', type: 'fill-blank', prompt: '___ soif me tourmente.', options: ['Le', 'La', "L'"], correctAnswer: 'La', explanation: 'La soif is one of the few feminine nouns ending in -f.' },
+      { id: 'p8', type: 'fill-blank', prompt: '___ symbole est universel.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Symbole ends in -ole and is masculine (from Latin symbolus).' },
+      { id: 'p9', type: 'choose', prompt: 'Which word is derived from a feminine past participle?', options: ['le detenu', 'la venue', 'le favori', 'le vecu'], correctAnswer: 'la venue', explanation: 'La venue (the coming) is derived from the feminine past participle of venir.' },
+      { id: 'p10', type: 'fill-blank', prompt: '___ formulaire est obligatoire.', options: ['Le', 'La', "L'"], correctAnswer: 'Le', explanation: 'Formulaire ends in -aire, which tends to be masculine.' },
+    ];
+  }
+
   return [];
 }
 
